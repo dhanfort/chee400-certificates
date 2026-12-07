@@ -1,1 +1,0 @@
-# chee400-certificates
