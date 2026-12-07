@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHEE 400 Certificate Verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal, quiet, trustworthy
+   IDEA an official registrar's seal and ledger
+   PICTURE large result card with an embossed seal that turns green-gold when valid
+   COLOUR white ground, university red #a3141a dominant, gold #b8892b accent, ink #17181c
+   TYPE Cormorant Garamond titles, Inter body; LAYOUT one centred column, lookup then ledger */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#17181c,#f2ecea);--mut:light-dark(#5d5f66,#b9b0ad);--red:light-dark(#a3141a,#e0545a);--gold:light-dark(#b8892b,#d8ac55);--line:light-dark(#e6dfdc,#3a3134);--card:light-dark(#fbf8f6,#1e181a);--ok:light-dark(#1f7a4a,#5cc78d);--bad:light-dark(#a3141a,#ef6b70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--red);color:#fff}.top .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:clamp(32px,5vw,48px)}.top p{margin:6px 0 0;opacity:.9;font-size:16px}
+.look{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.look label{width:100%;font-weight:600;font-size:15px}
+.look input{flex:1 1 280px;font:500 16px/1 ui-monospace,Menlo,monospace;padding:12px 14px;min-height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-transform:uppercase}
+.look input:focus,.look button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.look button{min-height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--red);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.res{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);min-height:230px}
+.res svg{width:150px;height:150px}
+.st{font:700 13px Inter,sans-serif;letter-spacing:.02em;margin:0 0 6px}
+.res h2{font-size:clamp(30px,4.4vw,42px)}
+.aw{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;color:var(--red);margin:4px 0 12px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}dt{color:var(--mut)}dd{margin:0}
+.fp{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.hint{color:var(--mut);font-size:15px;margin:0}
+@media(max-width:600px){.res{grid-template-columns:1fr;justify-items:start}.res svg{width:110px;height:110px}}
+</style>
+<header class="band top"><div class="wrap"><div><h1>Certificate Verification Registry</h1><p>CHEE 400 – Process Simulation · Department of Chemical Engineering · University of Louisiana at Lafayette</p></div></div></header>
+<main class="band"><div class="wrap">
+<form class="look" id="f"><label for="q">Certificate ID (printed at the bottom of the certificate)</label><input id="q" autocomplete="off" spellcheck="false" placeholder="CHEE400-F26-P2-01-XXXXXX"><button type="submit">Verify</button></form>
+<section class="res" id="res" aria-live="polite"></section>
+</div></main>
+<style>
+.led h2{font-size:32px;margin-bottom:6px}.led>div>p{color:var(--mut);margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}td.id{font:13px ui-monospace,Menlo,monospace;white-space:nowrap}
+tr.on{background:var(--card)}td a{color:var(--red)}
+.how{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:var(--mut);font-size:15px}.how h3{color:var(--ink);font-size:16px;margin:0 0 6px}.how ol{margin:0;padding-left:20px}
+@media(max-width:600px){table{font-size:13px}td.id{white-space:normal;overflow-wrap:anywhere}}
+</style>
+<section class="band led" style="padding-top:0"><div class="wrap">
+<h2>Certificates issued</h2><p>Project 2: Polymath 6.10 Emulator App Competition · Fall 2026 · issued 7 December 2026</p>
+<div class="scroll"><table><thead><tr><th>Certificate ID</th><th>Recipient</th><th>Award</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="how"><h3>How to verify a certificate</h3><ol>
+<li>Scan the QR code on the certificate, or type its Certificate ID above.</li>
+<li>Check that the recipient's name and award shown here match the printed certificate exactly.</li>
+<li>Check that the first 16 characters of the fingerprint printed on the certificate match the fingerprint shown here. This page recomputes the fingerprint (SHA-256) from the certificate's details, so a changed name, award or date will not match.</li></ol>
+<p style="margin-top:10px">Questions: contact the course instructor, Dr. Dhan Lord B. Fortela.</p></div>
+</div></section>
+<script>
+{
+const R=[{"id": "CHEE400-F26-P2-01-E3AC0A", "rank": 1, "name": "Sarah Azzam", "award": "First Place — Competition Winner", "project": "Project 2: Polymath 6.10 Emulator App Competition", "course": "CHEE 400 – Process Simulation", "term": "Fall 2026", "issued": "2026-12-07", "issuer": "Dr. Dhan Lord B. Fortela", "fp": "55bcc57e0d3c104908c74ebd181962db1e8d42ce9dc4924ca6003b40df38af51"}, {"id": "CHEE400-F26-P2-02-6A1E12", "rank": 2, "name": "Klaire Kraemer", "award": "Second Place", "project": "Project 2: Polymath 6.10 Emulator App Competition", "course": "CHEE 400 – Process Simulation", "term": "Fall 2026", "issued": "2026-12-07", "issuer": "Dr. Dhan Lord B. Fortela", "fp": "a55412ceac82911259c1d57fa1930970a4510b4f758a95911a6767d917744eed"}, {"id": "CHEE400-F26-P2-03-FBFCCA", "rank": 3, "name": "Gabriel Yocupicio-Romero", "award": "Third Place", "project": "Project 2: Polymath 6.10 Emulator App Competition", "course": "CHEE 400 – Process Simulation", "term": "Fall 2026", "issued": "2026-12-07", "issuer": "Dr. Dhan Lord B. Fortela", "fp": "bddefa6197c8610f611ce3b2cdeb7ae7147979b1511206442670f7c6f389ffb2"}, {"id": "CHEE400-F26-P2-04-A0F946", "rank": 4, "name": "Luke Chapman", "award": "Fourth Place", "project": "Project 2: Polymath 6.10 Emulator App Competition", "course": "CHEE 400 – Process Simulation", "term": "Fall 2026", "issued": "2026-12-07", "issuer": "Dr. Dhan Lord B. Fortela", "fp": "3b422ebf67129eaad22c521aa75d848f0f700cc2938cd91548af2c66528c1081"}, {"id": "CHEE400-F26-P2-05-EB124C", "rank": 5, "name": "Blake Arceneaux", "award": "Fifth Place (tie)", "project": "Project 2: Polymath 6.10 Emulator App Competition", "course": "CHEE 400 – Process Simulation", "term": "Fall 2026", "issued": "2026-12-07", "issuer": "Dr. Dhan Lord B. Fortela", "fp": "0e39b84db4201d87ff7ea376efa142c684292fac8397f0922169bde9dc501e0f"}, {"id": "CHEE400-F26-P2-06-4AC9BE", "rank": 5, "name": "Bradi Groves", "award": "Fifth Place (tie)", "project": "Project 2: Polymath 6.10 Emulator App Competition", "course": "CHEE 400 – Process Simulation", "term": "Fall 2026", "issued": "2026-12-07", "issuer": "Dr. Dhan Lord B. Fortela", "fp": "203af5399bb5ef033eef5542cbadafa350f120ec4221678037389a933e7e3353"}, {"id": "CHEE400-F26-P2-07-B85D0D", "rank": 5, "name": "Kale Curtis", "award": "Fifth Place (tie)", "project": "Project 2: Polymath 6.10 Emulator App Competition", "course": "CHEE 400 – Process Simulation", "term": "Fall 2026", "issued": "2026-12-07", "issuer": "Dr. Dhan Lord B. Fortela", "fp": "47313b53eadb433f1531e91605b7dc1e93cd0774317f00abbb98403478630851"}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seal=(ok,state)=>{const c=state==='none'?'var(--line)':ok?'var(--gold)':'var(--bad)';const m=state==='none'?'?':ok?'✓':'✕';
+const teeth=Array.from({length:36},(_,i)=>{const a=i*Math.PI/18,b=a+Math.PI/36;return `${75+70*Math.cos(a)},${75+70*Math.sin(a)} ${75+62*Math.cos(b)},${75+62*Math.sin(b)}`}).join(' ');
+return `<svg viewBox="0 0 150 150" aria-hidden="true"><polygon points="${teeth}" fill="${c}" opacity=".9"/><circle cx="75" cy="75" r="54" fill="var(--bg)" stroke="${c}" stroke-width="3"/><circle cx="75" cy="75" r="46" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="2 3"/><text x="75" y="${state==='none'?92:94}" text-anchor="middle" font-size="${state==='none'?48:56}" font-family="Georgia,serif" fill="${state==='none'?'var(--mut)':ok?'var(--ok)':'var(--bad)'}">${m}</text></svg>`};
+const sha=async s=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return null}};
+const res=document.getElementById('res'),q=document.getElementById('q'),tb=document.getElementById('tb');
+tb.innerHTML=R.map(r=>`<tr id="row-${esc(r.id)}"><td class="id"><a href="#${esc(r.id)}">${esc(r.id)}</a></td><td>${esc(r.name)}</td><td>${esc(r.award)}</td></tr>`).join('');
+const idle=()=>{res.innerHTML=seal(false,'none')+`<div><p class="st" style="color:var(--mut)">Awaiting a certificate ID</p><h2>Verify a recognition certificate</h2><p class="hint" style="margin-top:10px">Enter the ID printed on the certificate, or choose one from the list below.</p></div>`};
+async function show(id){
+  id=(id||'').trim().toUpperCase();document.querySelectorAll('tr.on').forEach(t=>t.classList.remove('on'));
+  if(!id){idle();return}
+  q.value=id;const r=R.find(x=>x.id===id);
+  if(!r){res.innerHTML=seal(false,'bad')+`<div><p class="st" style="color:var(--bad)">NOT FOUND</p><h2>No certificate with this ID</h2><p class="hint" style="margin-top:10px">“${esc(id)}” is not in the registry. Check the ID for typing errors; a certificate whose ID is not listed here was not issued by this course.</p></div>`;return}
+  const fp=await sha([r.id,r.name,r.award,r.project,r.course,r.term,r.issued,r.issuer].join('|'));
+  const ok=fp===null||fp===r.fp;
+  const d=new Date(r.issued+'T12:00:00');
+  res.innerHTML=seal(ok,'x')+`<div><p class="st" style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'VALID CERTIFICATE':'RECORD INTEGRITY ERROR'}</p><h2>${esc(r.name)}</h2><p class="aw">${esc(r.award)}</p>
+  <dl><dt>Project</dt><dd>${esc(r.project)}</dd><dt>Course</dt><dd>${esc(r.course)}, ${esc(r.term)}</dd><dt>Issued</dt><dd>${d.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}</dd><dt>Issued by</dt><dd>${esc(r.issuer)}, Instructor</dd><dt>Certificate ID</dt><dd class="fp">${esc(r.id)}</dd><dt>Fingerprint</dt><dd class="fp"><b>${esc(r.fp.slice(0,16))}</b>${esc(r.fp.slice(16))}${fp===null?' (recheck unavailable in this browser)':''}</dd></dl></div>`;
+  const row=document.getElementById('row-'+r.id);if(row)row.classList.add('on');
+}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=q.value.trim().toUpperCase();if(location.hash.slice(1)!==v){try{location.hash=v}catch(_){}}show(v)});
+window.addEventListener('hashchange',()=>show(decodeURIComponent(location.hash.slice(1))));
+show(decodeURIComponent(location.hash.slice(1)));
+}
+</script>
+</body></html>
